@@ -1,0 +1,660 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Long One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Karla:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#FBF8F4;
+  --surface:#F6EFE8;
+  --surface-2:#EFE5DB;
+  --ink:#2B2027;
+  --ink-soft:#4A3C44;
+  --muted:#78636F;
+  --line:#E8DCD1;
+  --line-strong:#D5C5B8;
+  --accent:#B02A4C;
+  --accent-ink:#8E1A38;
+  --accent-wash:rgba(176,42,76,.07);
+  --good:#216B53;
+  --good-wash:rgba(33,107,83,.08);
+}
+
+
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px 90px}
+
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;text-wrap:balance;margin:0;font-weight:500}
+h1{font-size:clamp(2.3rem,7.2vw,4rem);line-height:1.03;font-weight:700;letter-spacing:-.022em;font-variation-settings:"SOFT" 20,"WONK" 1}
+h2{font-size:clamp(1.46rem,3.6vw,2rem);line-height:1.14;letter-spacing:-.014em;font-weight:600}
+h3{font-size:1.16rem;line-height:1.3;font-weight:600;letter-spacing:-.006em}
+h4{font-size:.98rem;font-weight:600}
+p{margin:0 0 1.05em}
+a{color:var(--accent-ink)}
+strong{font-weight:700;color:var(--ink)}
+
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.lede{font-size:1.15rem;color:var(--ink-soft);line-height:1.56}
+.quiet{color:var(--muted)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+header.top{padding:58px 0 0}
+.kicker{display:flex;gap:13px;align-items:baseline;flex-wrap:wrap;margin-bottom:24px}
+.badge{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;background:var(--accent);color:#fff;padding:5px 9px;border-radius:3px}
+
+
+h1 .accent{color:var(--accent);font-style:italic;font-variation-settings:"SOFT" 40,"WONK" 1}
+.subhead{margin-top:20px;max-width:56ch}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:34px 0 8px;border-radius:5px;overflow:hidden}
+.stat{background:var(--surface);padding:14px 15px 13px}
+.stat .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:1.38rem;font-weight:600;letter-spacing:-.02em;display:block;line-height:1.15}
+.stat .l{font-size:.69rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:5px;display:block;font-weight:500}
+.stat.hot .n{color:var(--accent)}
+.src{font-size:.78rem;color:var(--muted)}
+
+section{margin-top:56px}
+.sec-head{margin-bottom:6px}
+.sec-head .eyebrow{display:block;margin-bottom:9px}
+
+/* video */
+.player{margin:30px 0 0}
+.player video{width:100%;max-width:330px;display:block;border-radius:8px;border:1px solid var(--line);background:#000}
+.player .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.btn{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--accent-ink);border:1px solid var(--line-strong);padding:9px 15px;border-radius:4px;background:var(--surface)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.craft .v.down{color:var(--muted)}
+.sub{margin:34px 0 6px;font-size:1.2rem}
+
+.chain .q{display:block;margin-top:7px;font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.92rem;color:var(--muted);border-left:2px solid var(--line-strong);padding-left:12px}
+
+/* the chain */
+.chain{list-style:none;margin:26px 0;padding:0;counter-reset:c}
+.chain li{position:relative;padding:0 0 0 46px;margin:0 0 16px}
+.chain li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:1px;
+  width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-strong);
+  color:var(--accent);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center}
+.chain li::after{content:"";position:absolute;left:14px;top:32px;bottom:-16px;width:1px;background:var(--line)}
+.chain li:last-child::after{display:none}
+.chain b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px}
+.chain span{font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+.chain li.use::before{background:var(--accent);color:var(--ground);border-color:var(--accent)}
+.chain li.use b::after{content:"say this one";margin-left:9px;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+/* dashboard receipt */
+.receipt{margin:26px 0 0;padding:0;display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start}
+.receipt img{width:100%;display:block;border-radius:6px;border:1px solid var(--line-strong)}
+.receipt .notes{padding-top:2px}
+.receipt .notes .eyebrow{display:block;margin-bottom:11px}
+.receipt ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.receipt li{font-size:.92rem;line-height:1.45;color:var(--ink-soft);padding-left:15px;position:relative}
+.receipt li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--accent)}
+.receipt li b{color:var(--ink);font-weight:700}
+.receipt figcaption{grid-column:1/-1;margin-top:4px;font-size:.8rem;color:var(--muted)}
+@media(max-width:600px){.receipt{grid-template-columns:1fr;gap:16px}.receipt img{max-width:230px}}
+
+/* scrubber */
+figure.scrub{margin:28px 0 0;padding:0}
+.track-outer{position:relative;padding-top:24px}
+.track{position:relative;height:50px;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.zone{position:absolute;top:0;bottom:0}
+.zone.hook{background:var(--accent-wash);border-right:1px solid var(--line-strong)}
+.zone.prod{background:linear-gradient(180deg,var(--accent-wash),transparent)}
+.cut{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.cut::after{content:"";position:absolute;top:-7px;left:-2px;width:5px;height:5px;background:var(--muted);border-radius:50%}
+.pin{position:absolute;top:0;bottom:0;width:2px;background:var(--accent)}
+.zlabel{position:absolute;top:5px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.scrub-legend{display:flex;flex-wrap:wrap;gap:5px 20px;margin-top:13px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;color:var(--muted)}
+.scrub-legend b{color:var(--ink);font-weight:600}
+figcaption{margin-top:13px;font-size:.88rem;color:var(--muted);line-height:1.5}
+
+/* hook strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:28px 0 18px}
+.shot{margin:0}
+.shot img{width:100%;display:block;border-radius:4px;border:1px solid var(--line);background:var(--surface-2)}
+.shot .t{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.65rem;color:var(--accent);margin-top:7px;display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.shot .d{font-size:.77rem;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+/* beats */
+.beat{display:grid;grid-template-columns:84px 1fr;gap:0 24px;padding:25px 0;border-top:1px solid var(--line)}
+.beat:first-of-type{border-top:1px solid var(--line-strong)}
+.tc{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:.81rem;font-weight:600;color:var(--accent);padding-top:.3em;letter-spacing:-.01em}
+.tc span{display:block;color:var(--muted);font-weight:400;font-size:.73rem}
+.beat-body>*:last-child{margin-bottom:0}
+.beat h3{margin-bottom:.5em}
+@media(max-width:600px){.beat{grid-template-columns:1fr;gap:0}.tc{padding-top:0;margin-bottom:9px}.tc span{display:inline;margin-left:6px}}
+
+.said{margin:0 0 1.05em;padding:11px 0 11px 17px;border-left:2px solid var(--accent);font-family:"Fraunces",Georgia,serif;font-size:1.05rem;font-style:italic;color:var(--ink-soft);line-height:1.45;font-variation-settings:"SOFT" 30}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:19px 21px;margin:25px 0}
+.note>*:last-child{margin-bottom:0}
+.note .eyebrow{display:block;margin-bottom:9px}
+.note.hi{background:var(--good-wash);border-color:var(--good)}
+.note.hi .eyebrow{color:var(--good)}
+
+/* her words */
+.herwords{margin:22px 0;padding:0;list-style:none;display:grid;gap:9px}
+.herwords li{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.02rem;color:var(--ink-soft);padding-left:19px;position:relative;line-height:1.4}
+.herwords li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--accent)}
+.herwords li b{font-style:normal;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;color:var(--muted);font-weight:500;display:block;margin-top:2px;letter-spacing:.04em}
+
+/* craft */
+ul.craft{list-style:none;padding:0;margin:22px 0}
+ul.craft li{display:grid;grid-template-columns:122px 1fr;gap:0 20px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+ul.craft li:last-child{border-bottom:1px solid var(--line)}
+ul.craft .v{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:1rem;color:var(--accent);letter-spacing:-.02em}
+ul.craft .k{font-size:.94rem;color:var(--ink-soft)}
+@media(max-width:520px){ul.craft li{grid-template-columns:1fr;gap:3px}}
+
+/* shot list */
+.plan{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:24px 0}
+.plan-head{background:var(--surface-2);padding:16px 20px;border-bottom:1px solid var(--line)}
+.plan-head h3{margin-bottom:4px}
+.plan-head p{margin:0;font-size:.88rem;color:var(--muted);line-height:1.45}
+.step{display:grid;grid-template-columns:74px 1fr;gap:0 18px;padding:16px 20px;border-top:1px solid var(--line);background:var(--surface)}
+.step:first-of-type{border-top:0}
+.step .s{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;font-weight:600;color:var(--accent);padding-top:.22em;font-variant-numeric:tabular-nums}
+.step .b>*:last-child{margin-bottom:0}
+.step h4{margin-bottom:.34em}
+.step p{margin:0 0 .55em;font-size:.95rem;color:var(--ink-soft);line-height:1.5}
+.spec{margin:.5em 0 0;padding:0}
+.spec dt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.6rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:11px}
+.spec dt:first-child{margin-top:2px}
+.spec dd{margin:3px 0 0;font-size:.94rem;line-height:1.52;color:var(--ink-soft)}
+.spec dd b{color:var(--ink)}
+@media(max-width:560px){.step{grid-template-columns:1fr;gap:0;padding:15px 17px}.step .s{margin-bottom:7px}}
+
+.spine{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:20px 0 4px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem}
+.spine i{font-style:normal;background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:3px;color:var(--ink-soft)}
+.spine s{text-decoration:none;color:var(--accent)}
+
+.closer{margin-top:60px;padding:38px 0 0;border-top:2px solid var(--accent)}
+.closer blockquote{margin:0;font-family:"Fraunces",Georgia,serif;font-size:clamp(1.3rem,3.6vw,1.8rem);line-height:1.28;font-weight:500;letter-spacing:-.015em;text-wrap:balance;font-variation-settings:"SOFT" 30,"WONK" 1}
+.sig{margin-top:20px;font-size:.85rem;color:var(--muted)}
+
+::selection{background:var(--accent);color:var(--ground)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 0}
+.duo figure{margin:0}
+.duo video{width:100%;display:block;border-radius:8px;border:1px solid var(--line);background:#000}
+.duo figcaption{font-size:.8rem;color:var(--muted);margin-top:9px;line-height:1.4}
+.duo figcaption b{display:block;color:var(--ink);font-size:.9rem}
+.duo .win b{color:var(--accent)}
+.said .who{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-style:normal;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;font-weight:600}
+.said.short{border-left-color:var(--line-strong)}
+.said.short .who{color:var(--muted)}
+.striplabel{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 -14px;font-weight:600}
+@media(max-width:520px){.duo{gap:10px}}
+</style><div class="wrap">
+
+<header class="top">
+  <div class="kicker">
+    <span class="badge">Breakdown 19</span>
+    <span class="eyebrow">nuora creator library</span>
+  </div>
+
+  <h1>Two videos for the same woman.<br>Both sold in the first week.<br><span class="accent">Only the long one kept selling<br>when it reached more women.</span></h1>
+
+  <p class="lede subhead">Both videos are for the same woman. She's diabetic, she gets a yeast infection every month, and her husband has stopped reaching for her. They use the same science, the same gummies and the same writer. One is four minutes of a woman talking straight to camera. The other is a two-minute skit. In the first days both sold well, because a new ad goes first to the women who look most like our buyers. Then it went out to many more women, and the long one kept selling while the short one stopped. This page walks through why, beat by beat, so you know what to keep in yours.</p>
+
+  <p class="src">Two of our own ads &middot; feminine gummies &middot; 4:09 against 1:52 &middot; same writer, same month</p>
+</header>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">watch them first</span>
+    <h2>The long one, then the short one</h2>
+  </div>
+
+  <div class="duo">
+    <figure class="win">
+      <video controls playsinline preload="none" poster="posterA.jpg"><source src="long.mp4" type="video/mp4">Your browser cannot play this here.</video>
+      <figcaption><b>The long one, 4:09</b>One woman in a chair, talking to you the whole time.</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="none" poster="posterB.jpg"><source src="short.mp4" type="video/mp4">Your browser cannot play this here.</video>
+      <figcaption><b>The short one, 1:52</b>A skit between two women in a living room.</figcaption>
+    </figure>
+  </div>
+  <div class="player"><div class="row">
+    <span class="src">One note before you watch. Our team made both of these, and some of their lines are ones you can't say in yours. Those are listed near the bottom. The structure is the part to take.</span>
+  </div></div>
+
+  <div class="stats">
+    <div class="stat hot"><span class="n">0:05</span><span class="l">the evidence, in her hands</span></div>
+    <div class="stat"><span class="n">20 sec</span><span class="l">of the viewer's own week</span></div>
+    <div class="stat"><span class="n">5 vs 2</span><span class="l">kitchen pictures for the science</span></div>
+    <div class="stat hot"><span class="n">2:22 vs 0:26</span><span class="l">when the answer arrives</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">the whole idea in one minute</span>
+    <h2>The short one gives her the answer before she knows why she needs it</h2>
+  </div>
+
+  <p>At 0:26 of the short one, a stranger walks into the room and says the answer: a probiotic with bromelain in it. The woman watching hasn't heard yet why her infections keep coming back, so the answer sounds like every other ad she has scrolled past this year.</p>
+  <p>In the long one, the answer doesn't come until 2:22. By then she has seen her own underwear, her own trips back to the pharmacy and her own excuses in bed. She has heard why every fix she tried stopped working. When bromelain finally turns up, she has been waiting for it for two minutes.</p>
+
+  <ol class="chain">
+    <li><b>Evidence in her hands</b><span>The long one opens on a pair of underwear held up to the camera. "This is diabetes." The viewer matches it to her own drawer in two seconds. The short one opens in the middle of an argument, and she has to work out who is talking.</span></li>
+    <li><b>Twenty seconds of her own week</b><span>When it itches so much at night she can't sleep. Back at the pharmacy three weeks later. Standing at a coworker's desk, panicking about the smell. The short one gives all of this one line.</span></li>
+    <li><b>Every step is a kitchen picture</b><span>Pickles, bread dough, burnt gunk on the stove, and degreaser you never wipe off. She could explain it to her sister tonight. The short one has velcro and the pineapple sting.</span></li>
+    <li><b>Why each fix stopped working</b><span>The pill, the boric acid, the probiotics and the sugary gummies each get their own reason, and none of them is called stupid. Then "this is why" three times in a row.</span></li>
+    <li class="use"><b>The answer comes last, and one line of it is only for her</b><span>"It's sugar free, which for you really matters." That's the one detail on the label a diabetic woman cares about most, and she hears it after she already wants the gummies.</span></li>
+  </ol>
+
+  <div class="note hi">
+    <span class="eyebrow">our read of why the long one held up</span>
+    <p>When an ad goes out to many more women, most of the new ones aren't her. The short one is over before they find that out, so they tap, land on the page and leave. The long one spends twenty seconds on her exact week, and the women it isn't for scroll away right there. The ones still watching at 2:22 are her, and she buys. So the time you spend on her life is the part that keeps your video selling.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">second by second</span>
+    <h2>Where everything sits</h2>
+  </div>
+
+  <p class="striplabel">the long one</p>
+  <div class="strip">
+    <figure class="shot"><img src="a1.jpg" alt="woman in white holding up underwear to the camera"><span class="t">0:01</span><span class="d">This is diabetes, held up</span></figure>
+    <figure class="shot"><img src="a3.jpg" alt="talking straight to camera"><span class="t">0:17</span><span class="d">When it itches at night</span></figure>
+    <figure class="shot"><img src="a4.jpg" alt="talking, hands open"><span class="t">0:24</span><span class="d">When you pull your underwear down</span></figure>
+    <figure class="shot"><img src="a5.jpg" alt="pH strip next to a tube"><span class="t">0:46</span><span class="d">The pickle jar</span></figure>
+    <figure class="shot"><img src="a6.jpg" alt="burnt pan picture over her lap"><span class="t">1:24</span><span class="d">Burnt gunk on the stove</span></figure>
+    <figure class="shot"><img src="a7.jpg" alt="talking straight to camera"><span class="t">2:25</span><span class="d">The answer, two minutes in</span></figure>
+    <figure class="shot"><img src="a8.jpg" alt="a gummy in a hand with a wedding ring"><span class="t">3:20</span><span class="d">A gummy in her own hand</span></figure>
+    <figure class="shot"><img src="a9.jpg" alt="a couple close on a sofa"><span class="t">4:01</span><span class="d">The first time he reaches for her</span></figure>
+  </div>
+
+  <p class="striplabel">the short one</p>
+  <div class="strip">
+    <figure class="shot"><img src="b1.jpg" alt="woman mid-argument in a living room"><span class="t">0:01</span><span class="d">Mid-argument, a caption on top</span></figure>
+    <figure class="shot"><img src="b2.jpg" alt="a second woman walks in"><span class="t">0:26</span><span class="d">A stranger gives the answer</span></figure>
+    <figure class="shot"><img src="b3.jpg" alt="first woman asks a question"><span class="t">0:37</span><span class="d">Everything she tried, in one line</span></figure>
+    <figure class="shot"><img src="b4.jpg" alt="3D picture of the vaginal wall"><span class="t">0:50</span><span class="d">Sugar turns the wall to velcro</span></figure>
+    <figure class="shot"><img src="b5.jpg" alt="second woman explaining"><span class="t">1:08</span><span class="d">Pineapple stings your tongue</span></figure>
+    <figure class="shot"><img src="b6.jpg" alt="first woman reaching out"><span class="t">1:29</span><span class="d">Give me the gummies</span></figure>
+  </div>
+
+  <div class="beat">
+    <div class="tc">0:00<span>the open</span></div>
+    <div class="beat-body">
+      <h3>She holds up the evidence before she explains it.</h3>
+      <p class="said"><span class="who">the long one</span>"This is diabetes, and this is diabetes. And this is also type two diabetes."</p>
+      <p class="said short"><span class="who">the short one</span>"You didn't tell me that this damn diabetes was gonna make me stop feeling anything when I'm getting down with my husband."</p>
+      <p>In the long one, the picture comes first and the words name it. The viewer looks at the underwear, thinks "mine looks like that", and then hears that it's diabetes. That's a fact about her own body she didn't know a second ago. The short one opens on a woman complaining to somebody we can't see, so the viewer spends the first seconds working out the scene instead of seeing herself. So open on an object she owns, held up to the camera, and name it.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">0:05<span>what she tried</span></div>
+    <div class="beat-body">
+      <h3>Every fix she has tried, in one breath.</h3>
+      <p class="said"><span class="who">the long one</span>"[The pill], [the cream], boric acid, those gummies that promise you'll be wetter and smell better, they all miss the same thing."</p>
+      <p>Five seconds, four fixes, one claim. She has bought at least two of them, so she leans in to hear what they missed. The short one says the same list at 0:37, after the answer, as an objection. By then it sounds like doubt instead of a promise. So list what she tried before you name the answer.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">0:16<span>her week</span></div>
+    <div class="beat-body">
+      <h3>Four moments from her week, one line each.</h3>
+      <p class="said"><span class="who">the long one</span>"When you finish the [pill], and three weeks later, you're back at the pharmacy. When you're standing by a coworker's desk, and you're panicking if they can smell the odor."</p>
+      <p class="said short"><span class="who">the short one</span>"My husband stopped even asking for sex."</p>
+      <p>Every line starts with "when you", and every line is a place she has actually stood: her bed at night, the pharmacy, her own bathroom, the office. That's four times she thinks "that's me" in twenty seconds. The short one has one line, and it's said by a character, so it's somebody else's husband. So give her four places from her own week, and start each one with "when you".</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">0:38<span>the science</span></div>
+    <div class="beat-body">
+      <h3>Every step of the science is a picture from her kitchen.</h3>
+      <p class="said"><span class="who">the long one</span>"It's the same reason pickles don't go bad. The vinegar's too sour for any bacteria to grow in it. But when your blood sugar runs high, your pH goes up. It's like watering down the vinegar."</p>
+      <p class="said short"><span class="who">the short one</span>"So the wall basically turns into velcro."</p>
+      <p>The long one has five pictures: the pickle jar, sugar in bread dough so the yeast grows, burnt gunk on the stove, the tingle of too much pineapple, and degreaser you spray and never wipe. She has touched every one of them this month, so she never has to hold a new word in her head. Velcro is a good picture, but it's one picture for a whole explanation. So for every step of the science, find the jar or the pan in her kitchen that works the same way.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">1:30<span>why it came back</span></div>
+    <div class="beat-body">
+      <h3>Each fix gets its own reason, and none of them is called stupid.</h3>
+      <p class="said"><span class="who">the long one</span>"So the [pill] kills what's floating around, but the coating stays. And your sugar keeps feeding what's under it. So a few weeks later, it's back."</p>
+      <p class="said"><span class="who">the long one</span>"This is why you get a yeast infection every single month. This is why it's worse when your numbers are up. This is why the [pill] works, and then it doesn't."</p>
+      <p>She spent money on every one of those fixes, and some of them did help for a week. The long one says so. It never tells her she was wrong, it tells her what each one couldn't reach. Then three lines that start with "this is why" close every question she came in with. The short one gives this one sentence. So explain why each fix she tried came back, and let her keep her pride.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">1:58<span>the cost</span></div>
+    <div class="beat-body">
+      <h3>The bedroom comes after she understands, not before.</h3>
+      <p class="said"><span class="who">the long one</span>"You stop feeling like a woman and you start feeling like a patient."</p>
+      <p>The short one opens on sex. The long one waits two minutes to get there, and by then the viewer knows the reason, so the hurt has somewhere to go. One sentence carries the whole cost. So say what it has cost her once, after the science, in one line she'd say herself.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">2:22<span>the answer</span></div>
+    <div class="beat-body">
+      <h3>The same answer, two minutes later.</h3>
+      <p class="said"><span class="who">the long one, 2:22</span>"I found one thing that actually goes after that coating. An enzyme called bromelain. You know the tingle in your mouth when you eat too much pineapple?"</p>
+      <p class="said short"><span class="who">the short one, 0:26</span>"If you take a vaginal probiotic with bromelain in it, the yeast stops coming back and sex starts feeling good again."</p>
+      <p>Same ingredient, same promise. In the short one she hears it with no reason to believe it. In the long one she has just heard, for two minutes, that there's a coating nothing she tried can reach, so bromelain answers a question she is already asking. So hold the answer back until she is asking for it.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">3:21<span>the product</span></div>
+    <div class="beat-body">
+      <h3>One line on the label that only matters to her.</h3>
+      <p class="said"><span class="who">the long one</span>"And it's sugar free, which for you really matters."</p>
+      <p class="said short"><span class="who">the short one</span>"Give me the gummies!"</p>
+      <p>Lots of gummies are sweet, and a diabetic woman knows what sugar does to her. One short sentence tells her these were made with her in mind. The short one has the same fact at 1:28, then turns the product into a punchline. So find the one fact on the label your woman cares about most, and say it plainly.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="tc">3:51<span>the ending</span></div>
+    <div class="beat-body">
+      <h3>It ends on the day it always came back.</h3>
+      <p class="said"><span class="who">the long one</span>"Your sugar spikes up again on a birthday, during the holidays, or whatever it may be. That's always when it came back."</p>
+      <p class="said short"><span class="who">the short one</span>"They're most affordable from this link right here."</p>
+      <p>She knows exactly which days it comes back. The long one names them, and the last picture is her husband reaching for her. Then it asks her to send the video to a friend with diabetes. The short one ends on price. So end on the day it always came back, told as your own.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">measured</span>
+    <h2>The numbers</h2>
+  </div>
+  <ul class="craft">
+    <li><span class="v">0:05</span><span class="k">the evidence is in her hands, and the list of fixes is already said</span></li>
+    <li><span class="v">4</span><span class="k">moments from her week, all starting with "when you"</span></li>
+    <li><span class="v">5</span><span class="k">kitchen pictures, one for every step of the science</span></li>
+    <li><span class="v">3</span><span class="k">lines in a row that start with "this is why"</span></li>
+    <li><span class="v">2:22</span><span class="k">before the answer, against 0:26 in the short one</span></li>
+    <li><span class="v">3:21</span><span class="k">before Nuora is named, out of 4:09</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">our data</span>
+    <h2>She is real, and she told us what made her buy</h2>
+  </div>
+
+  <p>Every woman who orders the gummies gets a short survey. <strong>423</strong> of them brought up diabetes without being asked. This is the woman in the long video, in her own words:</p>
+
+  <ul class="herwords">
+    <li>"Recurring yeast due to diabetes"<b>gummies customer</b></li>
+    <li>"I used to get yeast infections because of the medicine I took for my diabetes!"<b>gummies customer</b></li>
+    <li>"I'm a diabetic and have struggled with yeast infections and BV. A week or two before my periods are the worst."<b>gummies customer</b></li>
+    <li>"All were very sugary. Just want something that works"<b>gummies customer, on what she tried before</b></li>
+  </ul>
+
+  <p>And this is what they told us made them buy:</p>
+
+  <ul class="herwords">
+    <li>"When I seen them break down the cause and effect"<b>gummies customer</b></li>
+    <li>"Videos on my Facebook reels that explained the reason why of re occurring vaginal odor and discomfort"<b>gummies customer</b></li>
+  </ul>
+
+  <div class="note">
+    <span class="eyebrow">you don't have to be diabetic</span>
+    <p>The long one works because it's for one woman and nobody else. Pick your one woman and make every line hers. Our survey is full of them: the woman whose worst week is the one before her period, the woman it started for after a long round of antibiotics, the woman turning sex down because she doesn't feel fresh. Her week, her kitchen pictures and her day it always comes back will all be different, and the order of the video stays the same.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">yours, version one</span>
+    <h2>The gummies: three minutes, one chair, one woman</h2>
+  </div>
+
+  <div class="plan">
+    <div class="plan-head">
+      <h3>About three minutes, one person, talking straight to her</h3>
+      <p>Sit close to the camera and look into it the whole time. On the table: an empty cream box with the label turned away, a pack of panty liners, and your phone with the calendar open.</p>
+    </div>
+
+    <div class="step">
+      <div class="s">0:00</div>
+      <div class="b">
+        <h4>Three objects she owns, held up one at a time</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>This is biofilm. And this is biofilm. And this is also biofilm.</dd>
+          <dt>show it</dt><dd>The cream box, then the liners, then the calendar with the same week circled three months in a row. She owns all three.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">0:06</div>
+      <div class="b">
+        <h4>Everything she tried, in one breath</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>The pill, the cream, the boric acid, the gummies that taste like candy. They all miss the same layer.</dd>
+          <dt>keep it clean</dt><dd>No brand names, out loud or on screen. Every box has its label turned away.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">0:12</div>
+      <div class="b">
+        <h4>Four places from her week, each one starting with "when you"</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>When it's so bad at night you can't sleep. When you finish the cream, and three weeks later you're back at the pharmacy. When you're at work wondering if the woman next to you can smell it. When the doctor tells you it's just what happens.</dd>
+          <dt>why these</dt><dd>Each one is a place she has stood. Swap in your woman's places if she isn't this one.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">0:35</div>
+      <div class="b">
+        <h4>The science, one kitchen picture per step</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>Down there it's meant to be sour, like a pickle jar, so nothing bad can grow. A period, a round of antibiotics or sex can water the vinegar down. Then the bad bacteria build a coating over themselves, like the burnt gunk on your stove that won't wipe off.</dd>
+          <dt>show it</dt><dd>Hold up a real pickle jar while you say it. Then tilt a burnt pan toward the camera.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">1:20</div>
+      <div class="b">
+        <h4>Why each fix she tried came back</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>The cream clears what's on top, and the coating stays underneath. The boric acid helped me too, for about a week. The probiotic had nowhere to land.</dd>
+          <dt>never say</dt><dd>Skip it, stop it, or throw it out. She keeps what her doctor gave her. You only show her what it couldn't reach.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">1:45</div>
+      <div class="b">
+        <h4>This is why, three times</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>This is why it comes back every month. This is why it's worse the week before your period. This is why it worked, and then it didn't.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">2:00</div>
+      <div class="b">
+        <h4>What it cost you, in one line</h4>
+        <dl class="spec">
+          <dt>keep it yours</dt><dd>One honest sentence about what it took from you, in your own words. Once, and then move on.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">2:10</div>
+      <div class="b">
+        <h4>The answer, finally</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>You know the tingle when you eat too much pineapple? That's bromelain, and it helps break that coating down. But that's only the spray. You still have to wipe the pan, and the probiotic is the wiping.</dd>
+          <dt>show it</dt><dd>Point back at the burnt pan when you say spray and wipe.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">2:35</div>
+      <div class="b">
+        <h4>The gummies, and the one line that's only for her</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>These are Nuora's. Bromelain and a probiotic together, in one gummy. And they're sugar free.</dd>
+          <dt>pick her line</dt><dd>Sugar free is the line for a diabetic woman. For your woman, find the one fact on the label she cares about most.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">2:50</div>
+      <div class="b">
+        <h4>The day it always came back, told as yours</h4>
+        <dl class="spec">
+          <dt>keep it small</dt><dd>The week before my period was always when it came back. Then say honestly what that week was like for you this time, slow and small. Helps support, never fixes or cures.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">3:05</div>
+      <div class="b">
+        <h4>The link, and the friend</h4>
+        <p>The link, flat. Then: send this to the friend who has been quietly dealing with this for years. No sale, no code, no stock line.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="spine">
+    <i>three objects she owns</i><s>&rarr;</s><i>what she tried</i><s>&rarr;</s><i>when you</i><s>&rarr;</s><i>the kitchen</i><s>&rarr;</s><i>this is why</i><s>&rarr;</s><i>the answer</i><s>&rarr;</s><i>her line</i><s>&rarr;</s><i>the friend</i>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">yours, version two</span>
+    <h2>The capsules: the same order, a different week</h2>
+  </div>
+
+  <div class="plan">
+    <div class="plan-head">
+      <h3>About three minutes, one person, one counter</h3>
+      <p>Our team already made this version for the capsules, and it sold too. On the counter: the loose dress you wear on bad days, a box of peppermint tea and a probiotic bottle, labels turned away.</p>
+    </div>
+
+    <div class="step">
+      <div class="s">0:00</div>
+      <div class="b">
+        <h4>Three objects she owns</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>This is bloating. And this is bloating. And this is also bloating.</dd>
+          <dt>keep the body out of it</dt><dd>The dress, the tea and the bottle are the picture. Never a stomach, a waistband or a scale.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">0:06</div>
+      <div class="b">
+        <h4>What she tried, and her week</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>The probiotic, the peppermint tea, cutting out bread. They all miss the same layer. When you wake up fine and by lunch you're reaching for the loose dress. When you cut bread for two weeks and nothing changes. When it's worse every afternoon, no matter what you ate.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">0:40</div>
+      <div class="b">
+        <h4>The kitchen pictures</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>There's a coating in your gut, like the burnt gunk on your stove. Everything you swallow slides right over it, so the probiotic and the tea never reach what's underneath.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">1:30</div>
+      <div class="b">
+        <h4>This is why, three times, then the answer</h4>
+        <dl class="spec">
+          <dt>say it like this</dt><dd>This is why it's worse by the afternoon. This is why cutting bread didn't change it. This is why the probiotic helped for a few weeks and then stopped. Then the stem enzyme from the pineapple, which helps break that coating down first, so the berberine and the ashwagandha can get through.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="s">2:40</div>
+      <div class="b">
+        <h4>The afternoon it always got bad, told as yours, then the link</h4>
+        <p>Your own afternoon, slow and honest, then the link and the friend. No number on a scale, ever.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="spine">
+    <i>three objects</i><s>&rarr;</s><i>when you</i><s>&rarr;</s><i>the stove</i><s>&rarr;</s><i>this is why</i><s>&rarr;</s><i>the enzyme</i><s>&rarr;</s><i>your afternoon</i><s>&rarr;</s><i>link</i>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">what we leave behind</span>
+    <h2>Six parts of the long one we do not copy</h2>
+  </div>
+  <div class="note">
+    <p><strong>Brand names.</strong> The long one shows a real pill box on screen and names medicines out loud. Yours shows labels turned away and says the pill and the cream.</p>
+    <p><strong>Telling her to stop.</strong> "Skip boric acid" is fine for our own ad to test, and it's never fine for a creator. She keeps what she has.</p>
+    <p><strong>A timeline on her body.</strong> "After day five, the itching calms down" is a promise about the viewer's body. Yours is your own experience, slow and small.</p>
+    <p><strong>A uniform you don't wear in real life.</strong> She's dressed like a nurse. Unless you are one, talk as yourself.</p>
+    <p><strong>Numbers we haven't given you.</strong> "Over 70,000 women" stays out unless it's in your brief.</p>
+    <p><strong>The stock line.</strong> "If you can still see it, they still have stock" is a scarcity line, and we never use one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">before you film</span>
+    <h2>Three that matter</h2>
+  </div>
+  <div class="note">
+    <p><strong>Never against a doctor.</strong> Being told it was just what happens is yours to say. Saying a prescription does not work, or telling her to stop one, is the line that gets a video pulled.</p>
+    <p><strong>Helps support.</strong> That is the phrase for any effect. Your own experience is yours to describe, the viewer's body is not.</p>
+    <p><strong>Long is fine.</strong> Three minutes is not too long when every line is about her. Cut the lines that are about you or the product, and keep the ones about her week.</p>
+  </div>
+</section>
+
+<div class="closer">
+  <blockquote>She waited two minutes for the answer, and by then she was asking for it.</blockquote>
+  <p class="sig">Breakdown 19 &middot; nuora creator library &middot; for our creators only</p>
+</div>
+
+</div>
